@@ -405,7 +405,7 @@ function show(no){if(!avail(no))return home();cur=no;curPage=null;setPal(C.chapt
 function sig(){return '<div class="sig">'+U.signer+'<small>'+U.signDua+'</small></div>'}
 function prose(arr,arArr){return arr.map((p,i)=>'<p>'+p+'</p>'+(par&&LG!=='ar'?'<p class="arx">'+arArr[i]+'</p>':'')).join('')}
 function page(k){cur=null;curPage=k;setPal(TP);let h='';const b=L.book;
- if(k==='intro')h='<div class="hero"><div class="ht"><div class="k">'+U.introK+'</div><h2>'+U.intro+'</h2></div></div><div class="card"><div class="txt">'+prose(b.intro,AR.book.intro)+sig()+'</div></div>'+teamCard();
+ if(k==='intro')h='<div class="hero"><div class="ht"><div class="k">'+U.introK+'</div><h2>'+U.intro+'</h2></div></div><div class="card"><div class="txt">'+prose(LG==='ar'?b.intro.map(x=>x.replace(/[ً-ْٰـ]/g,'')):b.intro,AR.book.intro.map(x=>x.replace(/[ً-ْٰـ]/g,'')))+sig()+'</div></div>'+teamCard();
  if(k==='end')h='<div class="hero"><div class="ht"><div class="k">'+U.endK+'</div><h2>'+U.end+'</h2></div></div><div class="card"><div class="txt">'+prose(b.conclusion,AR.book.conclusion)+sig()+'</div></div>';
  if(k==='guide')h='<div class="hero"><div class="ht"><div class="k">'+U.guideK+'</div><h2>'+U.guide+'</h2><div class="s">'+U.guideS+'</div></div></div><div class="grid">'+b.guide.map(([a,d],i)=>'<div class="cc"><div class="n">'+num(i+1)+'. '+a+'</div><div class="d">'+d+'</div></div>').join('')+'</div><div class="card"><h3>'+U.structT+'</h3><table class="tbl"><tr><th>'+U.structA+'</th><th>'+U.structB+'</th></tr>'+U.struct.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table></div>';
  $('view').innerHTML=h;nav();scrollTo(0,0);hrs(null,'','#'+k)}
