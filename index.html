@@ -76,11 +76,11 @@ sup{font-size:.55em;color:var(--mid)}
 .hch{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:14px;overflow:hidden}
 .hch .hh{display:flex;align-items:center;gap:12px;padding:10px 18px;color:#fff;flex-wrap:wrap}
 .hch .hh .o{font-size:15px;font-weight:700;opacity:.92}.hch .hh .n{font-size:24px;font-weight:700}.hch .hh .d{font-size:15px;margin-inline-start:auto;opacity:.92}
-.hch .ls{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px 16px}
-.hch .li{display:flex;gap:8px;align-items:baseline;cursor:pointer;padding:4px 8px;border-radius:8px}
+.hch .ls{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 8px;padding:8px 10px}
+.hch .li{display:flex;gap:6px;align-items:baseline;cursor:pointer;padding:2px 6px;border-radius:6px;line-height:1.5}
 .hch .li:hover{background:var(--bg)}
 .hch .li b{flex:none;min-width:30px;text-align:center;font-size:13px;color:#fff;border-radius:6px}
-.hch .li .t{font-weight:700;font-size:18px}.hch .li .u{font-size:14px;color:var(--muted)}
+.hch .li .t{font-weight:700;font-size:17px}.hch .li .u{font-size:13.5px;color:var(--muted)}
 .tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}
 .tbl th{background:var(--dark);color:#fff;padding:6px}.tbl td{border:1px solid var(--line);padding:6px 10px}
 .sig{text-align:end;font-weight:700;color:var(--dark);margin-top:14px}.sig small{display:block;color:var(--muted);font-weight:400;font-size:.8em}
@@ -89,7 +89,7 @@ sup{font-size:.55em;color:var(--mid)}
 .pager button[disabled]{opacity:.3}
 mark{background:#ffe58a;color:inherit;border-radius:3px}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0E7C86;color:#fff;padding:10px 22px;border-radius:22px;font-weight:700;display:none;z-index:9}
-@media(max-width:860px){body{flex-direction:column}aside{width:100%;height:auto;position:relative}nav{max-height:46vh}.points,.grid,.hch .ls{grid-template-columns:1fr}.hero{flex-wrap:wrap}.acts{grid-template-columns:repeat(4,1fr);width:100%}}
+@media(max-width:860px){body{flex-direction:column}aside{width:100%;height:auto;position:relative}nav{max-height:46vh}.points,.grid{grid-template-columns:1fr}.hch .ls{grid-template-columns:1fr 1fr}.hero{flex-wrap:wrap}.acts{grid-template-columns:repeat(4,1fr);width:100%}}
 @media print{body:not(.printing){display:block;background:#fff}body:not(.printing) aside,body:not(.printing) .tools,body:not(.printing) .pager,body:not(.printing) .acts,#toast{display:none!important}body:not(.printing) .wrap{max-width:none;margin:0;padding:0}body:not(.printing) .card{box-shadow:none}}
 .contact{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
 .contact a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;direction:ltr;display:flex;align-items:center;gap:6px}
@@ -188,7 +188,7 @@ function page(k){cur=null;curPage=k;setPal(TP);let h='';const b=L.book;
 function home(){cur=null;curPage='home';setPal(TP);let h='<div class="hero"><div class="ht"><div class="k">'+U.homeK+'</div><h2>'+U.fullTitle+'</h2><div class="s">'+U.homeS+'</div><div class="s" style="margin-top:6px">'+U.author+'</div></div></div>';
  C.chapters.forEach((c,ci)=>{const ch=L.chapters[ci];const nos=[...Array(10)].map((_,i)=>ci*10+i+1).filter(avail);if(!nos.length)return;
   h+='<div class="hch"><div class="hh" style="background:linear-gradient(90deg,'+c.pal.dark+','+c.pal.mid+')"><span class="o">'+ch.ord+'</span><span class="n">'+ch.name+'</span><span class="d">'+ch.desc+'</span></div><div class="ls">'+
-  nos.map(no=>{const s=L.sermons[no];return '<div class="li" onclick="show('+no+')"><b style="background:'+c.pal.mid+'">'+num(no)+'</b><span><span class="t">'+s.title+'</span><br><span class="u">'+s.topic+'</span></span></div>'}).join('')+'</div></div>'});
+  nos.map(no=>{const s=L.sermons[no];return '<div class="li" onclick="show('+no+')"><b style="background:'+c.pal.mid+'">'+num(no)+'</b><span><span class="t">'+s.title+'</span><span class="u">: '+s.topic+'</span></span></div>'}).join('')+'</div></div>'});
  $('view').innerHTML=h;nav();scrollTo(0,0);history.replaceState(null,'',location.pathname)}
 function rerender(){chrome();if(cur)show(cur);else if(curPage==='visitors')visitors();else if(curPage&&curPage!=='home')page(curPage);else home()}
 function togglePar(){par=!par;rerender()}
