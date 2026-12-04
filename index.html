@@ -225,7 +225,7 @@ aside>*{position:relative}
 .wrap.full .points .pt{font-size:19px}
 .brand .logo:hover{filter:drop-shadow(0 0 14px rgba(247,222,138,.9)) drop-shadow(0 6px 14px rgba(0,0,0,.4))}
 
-.team{margin-top:6px;display:grid;gap:1px;font-size:13.5px;color:#e9f6ef;font-weight:700}.team i{font-style:normal;color:#F3D27A}
+.team{margin-top:8px;display:grid;gap:5px;font-size:14.5px;color:#e9f6ef;font-weight:700;line-height:1.7}.team span{display:block}.team i{font-style:normal;color:#F3D27A}.team span.me{font-size:17px;color:#fff;background:rgba(212,166,42,.18);border:1px solid rgba(212,166,42,.55);border-radius:10px;padding:3px 10px}.team span.me i{color:#FFD873}
 .tcard{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .tp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;position:relative;overflow:hidden;box-shadow:0 10px 24px -18px rgba(8,77,57,.6);transition:transform .25s}
 .tp:hover{transform:translateY(-4px)}.tp:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,#0B6B4F,#D4A62A,#0B6B4F)}
@@ -307,11 +307,12 @@ function avail(no){return !!L.sermons[no]}
 function chrome(){document.documentElement.lang=LG;document.documentElement.dir=U.dir;document.body.dir=U.dir;document.body.dataset.l=LG;
  $('bt').textContent=U.bookTitle;$('bs').textContent=U.bookSub;$('ba').textContent=U.author;$('q').placeholder=U.search;
  $('b_fu').title=U.fontUp;$('b_fd').title=U.fontDown;$('b_ni').textContent=U.night;$('b_no').textContent=U.notes;$('b_pr').textContent=U.print;$('b_ti').textContent=U.timer;$('b_rs').textContent=U.reset;$('tb').textContent=tid?U.pause:U.start;
- $('b_par').style.display=LG==='ar'?'none':'';$('b_par').textContent=U.parallel;$('b_par').classList.toggle('on',par);$('lang').title=U.lang;$('ik').placeholder=T('khatib');$('im').placeholder=T('mosque');$('bw').textContent=T('wa');$('tm').innerHTML=TEAM.slice(1).map(p=>'<span><i>'+tr(p.r)+':</i> '+p.n+'</span>').join('');
+ $('b_par').style.display=LG==='ar'?'none':'';$('b_par').textContent=U.parallel;$('b_par').classList.toggle('on',par);$('lang').title=U.lang;$('ik').placeholder=T('khatib');$('im').placeholder=T('mosque');$('bw').textContent=T('wa');renderTm();
  $('lang').innerHTML=P.order.map(l=>'<option value="'+l+'"'+(l===LG?' selected':'')+'>'+P.L[l].ui.name+'</option>').join('');document.title=U.fullTitle}
 const TEAM=[{n:'د. زبير الفضل أحمد عبد المجيد',r:'sup'},{n:'د. حمزة الهاشمي',r:'exe'},{n:'د. محمد الحيدري',r:'gen'}];
 const TR={sup:{ar:'المشرف العام والمبرمج',en:'General Supervisor & Developer',fr:'Superviseur général et développeur',pt:'Supervisor geral e programador',id:'Pengawas Umum & Pengembang',hi:'सामान्य पर्यवेक्षक एवं प्रोग्रामर',bn:'প্রধান তত্ত্বাবধায়ক ও প্রোগ্রামার',th:'ผู้กำกับดูแลทั่วไปและโปรแกรมเมอร์'},exe:{ar:'المدير التنفيذي',en:'Executive Director',fr:'Directeur exécutif',pt:'Diretor executivo',id:'Direktur Eksekutif',hi:'कार्यकारी निदेशक',bn:'নির্বাহী পরিচালক',th:'ผู้อำนวยการบริหาร'},gen:{ar:'المدير العام',en:'General Director',fr:'Directeur général',pt:'Diretor-geral',id:'Direktur Umum',hi:'महानिदेशक',bn:'মহাপরিচালক',th:'ผู้อำนวยการใหญ่'},team:{ar:'فريق العمل',en:'Our Team',fr:"L'équipe",pt:'A equipa',id:'Tim Kami',hi:'हमारी टीम',bn:'আমাদের দল',th:'ทีมงาน'}};
 function tr(k){return (TR[k]&&(TR[k][LG]||TR[k].en))||k}
+function renderTm(){const e=$('tm');if(!e)return;let L=TEAM.slice(1);const me=(typeof ME!=='undefined'&&ME&&ME.name)?ME.name.replace(/s+/g,' ').trim():'';const k=L.findIndex(p=>p.n===me);if(k>0)L=[L[k]].concat(L.filter((_,i)=>i!==k));e.innerHTML=L.map((p,i)=>'<span class="'+(k>=0&&i===0?'me':'')+'"><i>'+tr(p.r)+':</i> '+p.n+'</span>').join('')}
 function teamCard(){return '<div class="tt">◆ '+tr('team')+'</div><div class="tcard">'+TEAM.map(p=>'<div class="tp"><div class="av">'+p.n.replace(/^د.s*/,'').trim()[0]+'</div><div class="r">'+tr(p.r)+'</div><div class="n">'+p.n+'</div></div>').join('')+'</div>'}
 function nav(){let h='<a class="nl" onclick="home()">'+U.home+'</a>';
  C.chapters.forEach((c,ci)=>{const ch=L.chapters[ci];const nos=nosOf(c);
@@ -1762,15 +1763,15 @@ function adminGate(){if(TOK)return admin(ATAB);cur=null;curPage='admin';setPal(T
  $('view').innerHTML='<div class="hero"><div class="ht"><div class="k">🔒 مداد المنابر</div><h2>دخول المشرف</h2><div class="s">هذه الصفحة خاصّة بالمشرف العام والمبرمج</div></div></div>'+
  '<div class="card adm"><h3>كلمة المرور</h3><div class="af"><input id="apw" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" onkeydown="if(event.key===\'Enter\')doLogin()"><button class="abtn" onclick="doLogin()">دخول</button></div></div>';
  nav();scrollTo(0,0);hrs(null,'','#admin');setTimeout(()=>{const e=$('apw');e&&e.focus()},50)}
-function doLogin(){const pw=$('apw').value;if(!pw)return;toast('جارٍ التحقق…');api({a:'login',pw:pw}).then(r=>{if(r.ok){TOK=r.t;ME=r.me||null;try{sessionStorage.setItem('zt',TOK);sessionStorage.setItem('zme',JSON.stringify(ME));localStorage.setItem('zadm','1')}catch(_){}toast('أهلًا بك'+(ME?' '+ME.name:''),1800);admin('stats')}else toast('كلمة المرور غير صحيحة',2500)}).catch(()=>toast('تعذّر الاتصال بال‍خادم',3000))}
-function logout(){TOK='';ME=null;try{sessionStorage.removeItem('zt');sessionStorage.removeItem('zme')}catch(_){}home()}
+function doLogin(){const pw=$('apw').value;if(!pw)return;toast('جارٍ التحقق…');api({a:'login',pw:pw}).then(r=>{if(r.ok){TOK=r.t;ME=r.me||null;try{sessionStorage.setItem('zt',TOK);sessionStorage.setItem('zme',JSON.stringify(ME));localStorage.setItem('zadm','1')}catch(_){}toast('أهلًا بك'+(ME?' '+ME.name:''),1800);try{renderTm()}catch(_){}admin('stats')}else toast('كلمة المرور غير صحيحة',2500)}).catch(()=>toast('تعذّر الاتصال بال‍خادم',3000))}
+function logout(){TOK='';ME=null;try{sessionStorage.removeItem('zt');sessionStorage.removeItem('zme')}catch(_){}try{renderTm()}catch(_){}home()}
 function admErr(r){if(r&&r.err==='auth'){TOK='';try{sessionStorage.removeItem('zt')}catch(_){}toast('انتهت الجلسة، سجّل الدخول من جديد',3000);adminGate();return true}toast('خطأ: '+(r&&r.err||'الاتصال'),3500);return false}
 function admin(tab){if(!TOK)return adminGate();ATAB=tab||'stats';cur=null;curPage='admin';setPal(TP);
  const tb=(k,t)=>'<button class="atab'+(ATAB===k?' on':'')+'" onclick="admin(\''+k+'\')">'+t+'</button>';
  let h='<div class="hero"><div class="ht"><div class="k">🔐 مداد المنابر</div><h2>لوحة المشرف</h2><div class="s">'+(ME?'مرحبًا '+esc(ME.name)+' — '+esc(ME.role):'إحصاءات الزوار وإدارة الأبواب وال‍خطب')+'</div></div></div>';
  h+='<div class="atabs">'+tb('stats','📊 الزوار')+tb('content','📚 الأبواب وال‍خطب')+tb('pw','🔑 كلمة المرور')+(ME&&ME.owner?tb('users','👤 المستخدمون'):'')+'<button class="atab" onclick="logout()">⎋ خروج</button></div><div id="apane"><div class="card"><p class="txt">جارٍ التحميل…</p></div></div>';
  $('view').innerHTML=h;nav();scrollTo(0,0);hrs(null,'','#admin');
- if(ATAB==='stats')loadStats();else if(ATAB==='content')contentPane();else if(ATAB==='users')usersPane();else pwPane();if(!ME)api({a:'me',t:TOK}).then(r=>{if(r.ok){ME=r.me;try{sessionStorage.setItem('zme',JSON.stringify(ME))}catch(_){}admin(ATAB)}})}
+ if(ATAB==='stats')loadStats();else if(ATAB==='content')contentPane();else if(ATAB==='users')usersPane();else pwPane();if(!ME)api({a:'me',t:TOK}).then(r=>{if(r.ok){ME=r.me;try{sessionStorage.setItem('zme',JSON.stringify(ME))}catch(_){}try{renderTm()}catch(_){}admin(ATAB)}})}
 let SDAYS=7;
 function hidC(k){try{return JSON.parse(localStorage.getItem('zhc')||'{}')[k]}catch(_){return 0}}
 function togC(k){let o={};try{o=JSON.parse(localStorage.getItem('zhc')||'{}')}catch(_){}o[k]=!o[k];try{localStorage.setItem('zhc',JSON.stringify(o))}catch(_){}const e=document.querySelector('[data-ck="'+k+'"]');e&&e.classList.toggle('hid',!!o[k])}
