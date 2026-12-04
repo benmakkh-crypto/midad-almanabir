@@ -136,7 +136,7 @@ body.night #fx i{opacity:.14}body.night:before{opacity:.07}
 aside{position:sticky;overflow:hidden}
 aside:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 8 L35 25 L52 30 L35 35 L30 52 L25 35 L8 30 L25 25 Z' fill='none' stroke='%23F3D27A' stroke-width='.8'/%3E%3C/svg%3E");opacity:.09;animation:mdDrift 120s linear infinite reverse}
 aside>*{position:relative}
-.brand .logo{width:96px;height:96px;margin:0 auto 2px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4));animation:mdBob 6s ease-in-out infinite}
+.brand .logo{cursor:pointer;transition:filter .25s;width:96px;height:96px;margin:0 auto 2px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4));animation:mdBob 6s ease-in-out infinite}
 .brand .logo svg{width:100%;height:100%;display:block}
 @keyframes mdBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-2deg)}}
 .brand h1{background:linear-gradient(90deg,#fff 0%,#fff 35%,#F7DE8A 50%,#fff 65%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mdShine 5s linear infinite}
@@ -223,10 +223,11 @@ aside>*{position:relative}
 .wrap.full .hero h2{font-size:48px}
 .wrap.full .notes{font-size:17px}
 .wrap.full .points .pt{font-size:19px}
+.brand .logo:hover{filter:drop-shadow(0 0 14px rgba(247,222,138,.9)) drop-shadow(0 6px 14px rgba(0,0,0,.4))}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media print{body:before,#fx,aside:before,.hero:before{display:none!important}}
 </style></head><body data-l="ar" dir="rtl"><div id="fx"><i></i><i></i><i></i></div>
-<aside><div class="brand"><div class="logo"><svg aria-label="مداد المنابر" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<aside><div class="brand"><div class="logo" onclick="page('intro')" title="مقدمة الكتاب" role="button" tabindex="0"><svg aria-label="مداد المنابر" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
     <radialGradient id="lgE" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#1FB58A"/><stop offset=".55" stop-color="#0B6B4F"/><stop offset="1" stop-color="#063D2D"/></radialGradient>
     <linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DE8A"/><stop offset=".5" stop-color="#D4A62A"/><stop offset="1" stop-color="#9C7411"/></linearGradient>
@@ -299,7 +300,7 @@ function chrome(){document.documentElement.lang=LG;document.documentElement.dir=
  $('b_fu').title=U.fontUp;$('b_fd').title=U.fontDown;$('b_ni').textContent=U.night;$('b_no').textContent=U.notes;$('b_pr').textContent=U.print;$('b_ti').textContent=U.timer;$('b_rs').textContent=U.reset;$('tb').textContent=tid?U.pause:U.start;
  $('b_par').style.display=LG==='ar'?'none':'';$('b_par').textContent=U.parallel;$('b_par').classList.toggle('on',par);$('lang').title=U.lang;$('ik').placeholder=T('khatib');$('im').placeholder=T('mosque');$('bw').textContent=T('wa');
  $('lang').innerHTML=P.order.map(l=>'<option value="'+l+'"'+(l===LG?' selected':'')+'>'+P.L[l].ui.name+'</option>').join('');document.title=U.fullTitle}
-function nav(){let h='<a class="nl" onclick="home()">'+U.home+'</a><a class="nl" onclick="page(\'intro\')">'+U.intro+'</a>';
+function nav(){let h='<a class="nl" onclick="home()">'+U.home+'</a>';
  C.chapters.forEach((c,ci)=>{const ch=L.chapters[ci];const nos=nosOf(c);
   const items=nos.filter(no=>!q||strip(JSON.stringify(L.sermons[no])).includes(strip(q)));if(!items.length)return;
   h+='<details class="chap"'+(q||(cur&&C.chOf[cur]===c.ch)?' open':'')+'><summary><span class="dot" style="background:'+c.pal.accent+'"></span>'+ch.name+'<span class="st">'+U.avail+'</span></summary>'+items.map(no=>{const s=L.sermons[no];return '<div class="it'+(cur===no?' on':'')+'" onclick="show('+no+')"><b>'+num(no)+'</b>'+s.title+'<small>'+s.topic+'</small></div>'}).join('')+'</details>'});
