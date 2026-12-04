@@ -213,6 +213,16 @@ aside>*{position:relative}
 .cr .fl{font-size:28px;line-height:1}.cr .ct b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cr .ct small{white-space:nowrap;color:var(--muted);font-size:13px}.cr em{font-style:normal;font-weight:700;font-size:13px}.cr .cn{font-size:13px;color:var(--muted)}
 .dvs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dvc{background:var(--bg);border-radius:14px;padding:14px;text-align:center}.dvc .di{font-size:24px}.dvc .dp{font-size:24px;font-weight:700}.dvc .dl{font-size:13px;color:var(--muted)}
 @media (max-width:1000px){.agrid3,.cgrid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+
+.backb{position:sticky;top:64px;z-index:4;font-family:inherit;font-size:17px;font-weight:700;display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:7px 18px;border-radius:22px;border:1px solid rgba(212,166,42,.6);background:var(--card);color:var(--dark);cursor:pointer;box-shadow:0 6px 16px -10px rgba(8,77,57,.6);transition:all .2s}
+.backb:hover{background:linear-gradient(90deg,var(--dark),var(--mid));color:#fff;transform:translateX(3px)}[dir=ltr] .backb:hover{transform:translateX(-3px)}
+.backb .ar{font-size:20px;line-height:1}
+.wrap.full .txt{font-size:calc(var(--fs) + 3px);line-height:2.15}
+.wrap.full .card{padding:26px 40px}
+.wrap.full .card h3{font-size:24px}
+.wrap.full .hero h2{font-size:48px}
+.wrap.full .notes{font-size:17px}
+.wrap.full .points .pt{font-size:19px}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media print{body:before,#fx,aside:before,.hero:before{display:none!important}}
 </style></head><body data-l="ar" dir="rtl"><div id="fx"><i></i><i></i><i></i></div>
@@ -1806,7 +1816,16 @@ function pwPane(){$('apane').innerHTML='<div class="card adm"><h3>تغيير ك�
 function savePw(){const a=$('np1').value,b=$('np2').value;if(a.length<6)return toast('٦ أحرف على الأقل',2000);if(a!==b)return toast('غير متطابقتين',2000);
  api({a:'pw',t:TOK,npw:a}).then(r=>{if(!r.ok)return admErr(r);TOK=r.t;try{sessionStorage.setItem('zt',TOK)}catch(_){}toast('تم تغيير كلمة المرور ✓',2500)}).catch(()=>toast('تعذّر الاتصال',3000))}
 // ربط التتبع بالتنقل
-{const W=f=>$('view').classList.toggle('full',f);const _s=show,_h=home,_p=page,_a=admin,_g=adminGate;show=function(no){W(false);_s(no);if(cur===no)hit('k'+no)};home=function(){W(true);_h();hit('home')};page=function(p){W(false);_p(p);hit(p)};admin=function(t){W(true);_a(t)};adminGate=function(){W(false);_g()};visitors=adminGate}
+const BACKL={ar:'رجوع',en:'Back',fr:'Retour',pt:'Voltar',id:'Kembali',hi:'वापस',bn:'ফিরে যান',th:'กลับ'};
+let HIST=[];
+function goBack(){const p=HIST.pop();if(!p)return home();if(p.t==='k')show(p.v,1);else if(p.t==='admin')admin(p.v);else if(p.t==='page')page(p.v,1);else home()}
+function backBtn(){const v=$('view');if(v.querySelector('.backb'))return;const b=document.createElement('button');b.className='backb';b.onclick=goBack;b.innerHTML='<span class="ar">'+(U.dir==='rtl'?'→':'←')+'</span> '+(BACKL[LG]||BACKL.en);v.insertBefore(b,v.firstChild)}
+function pushH(){if(cur)HIST.push({t:'k',v:cur});else if(curPage==='admin')HIST.push({t:'admin',v:ATAB});else if(curPage&&curPage!=='home'&&curPage!=='visitors')HIST.push({t:'page',v:curPage});else HIST.push({t:'home'});if(HIST.length>30)HIST.shift()}
+{const W=f=>$('view').classList.toggle('full',f);const _s=show,_h=home,_p=page,_a=admin,_g=adminGate;
+ show=function(no,nb){if(!nb&&cur!==no)pushH();W(true);_s(no);if(cur===no){backBtn();hit('k'+no)}};
+ home=function(){W(true);_h();hit('home')};
+ page=function(p,nb){if(!nb)pushH();W(true);_p(p);backBtn();hit(p)};
+ admin=function(t){W(true);_a(t)};adminGate=function(){W(false);_g()};visitors=adminGate}
 
 chrome();setWho();draw();const h0=location.hash.match(/k(\d+)/);const hp=location.hash.slice(1);h0&&avail(+h0[1])?show(+h0[1]):['intro','end','guide'].includes(hp)?page(hp):(hp==='visitors'||hp==='admin')?adminGate():home();loadX();
 </script></body></html>
