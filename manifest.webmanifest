@@ -1,0 +1,23 @@
+{
+  "name": "مداد المنابر — المنصة العالمية الذكية للأئمة والخطباء",
+  "short_name": "مداد المنابر",
+  "description": "مائة خطبة جامعة موثقة بثماني لغات — علم موثق • خطاب مؤثر • أثر مستدام",
+  "id": "/midad-almanabir/",
+  "start_url": "/midad-almanabir/app.html?src=app",
+  "scope": "/midad-almanabir/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0B6B4F",
+  "theme_color": "#0B6B4F",
+  "categories": ["education", "books", "lifestyle"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "files/og.jpg", "sizes": "1200x630", "type": "image/jpeg", "form_factor": "wide"}
+  ]
+}
