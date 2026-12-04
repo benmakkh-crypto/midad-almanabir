@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="lgE" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#1FB58A"/><stop offset=".55" stop-color="#0B6B4F"/><stop offset="1" stop-color="#063D2D"/></radialGradient>
+    <linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DE8A"/><stop offset=".5" stop-color="#D4A62A"/><stop offset="1" stop-color="#9C7411"/></linearGradient>
+    <linearGradient id="lgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF5"/><stop offset="1" stop-color="#F1E6C4"/></linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="57" fill="url(#lgE)"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="url(#lgG)" stroke-width="2.4"/>
+  <circle cx="60" cy="60" r="50.5" fill="none" stroke="#D4A62A" stroke-width=".6" stroke-dasharray="1.5 2.5" opacity=".8"/>
+  <!-- المنبر -->
+  <g fill="url(#lgG)">
+    <!-- القبة والهلال -->
+    <path d="M66 36 C66 28 72 24 76 18 C80 24 86 28 86 36 Z"/>
+    <rect x="75.2" y="11" width="1.6" height="7" rx=".8"/>
+    <circle cx="76" cy="10" r="2"/>
+    <!-- أعمدة المظلة -->
+    <rect x="65" y="36" width="22" height="2.6" rx=".6"/>
+    <rect x="66" y="38.6" width="2.4" height="38"/>
+    <rect x="83.6" y="38.6" width="2.4" height="38"/>
+    <!-- جسم البرج -->
+    <path d="M66 58 H86 V80 H66 Z"/>
+    <!-- الدرج -->
+    <path d="M30 80 V74 H36 V69 H42 V64 H48 V59 H54 V54 H60 V49 H66 V80 Z"/>
+    <!-- الدرابزين -->
+    <path d="M30 71 L66 45" stroke="url(#lgG)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M33 72 V69 M39 68 V64 M45 63 V59.5 M51 59 V55 M57 54.5 V50.5 M63 50 V46.5" stroke="url(#lgG)" stroke-width="1.1" fill="none"/>
+  </g>
+  <!-- باب المنبر المقوّس -->
+  <path d="M71 80 V68 Q76 61 81 68 V80 Z" fill="#0B6B4F"/>
+  <!-- الكتاب المفتوح -->
+  <g>
+    <path d="M27 83 Q43 76 60 83 Q77 76 93 83 V97 Q77 90 60 97 Q43 90 27 97 Z" fill="url(#lgP)" stroke="url(#lgG)" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M60 83 V97" stroke="#D4A62A" stroke-width="1.4"/>
+    <path d="M32 86 Q43 81 55 86 M32 90 Q43 85 55 90 M65 86 Q77 81 88 86 M65 90 Q77 85 88 90" stroke="#0B6B4F" stroke-width=".9" fill="none" opacity=".55"/>
+  </g>
+</svg>
