@@ -251,7 +251,7 @@ const num=n=>U.digits?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):Stri
 const strip=t=>t.replace(/[\u064B-\u0652\u0670]/g,'').toLowerCase();
 const TP={dark:'#0B6B4F',mid:'#14A37A',light:'#D5F2E5',accent:'#D4A62A'};
 let cur=null,curPage=null,q='';
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);function hrs(a,b,u){try{history.replaceState(a,b,u)}catch(_){}}
 function toast(t,ms){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);if(ms)e._t=setTimeout(()=>e.style.display='none',ms)}
 function hl(html){if(!q)return html;const re=new RegExp('('+[...q].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[\u064B-\u0652\u0670]*').join('')+')','gi');return html.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(re,'<mark>$1</mark>')+'<')}
 function qo(x){const qq=U.q||['“','”'];return qq[0]+x+qq[1]}
@@ -281,19 +281,19 @@ function sermonHTML(no,forExport){const s=L.sermons[no],a=AR.sermons[no],c=L.cha
 function show(no){if(!avail(no))return home();cur=no;curPage=null;setPal(C.chapters[chIdx(C.chOf[no])].pal);let h=sermonHTML(no);
  const nos=Object.keys(L.sermons).map(Number).sort((a,b)=>a-b),k=nos.indexOf(no);
  h+='<div class="pager"><button '+(k>0?'onclick="show('+nos[k-1]+')"':'disabled')+'>'+U.prev+'</button><button '+(k<nos.length-1?'onclick="show('+nos[k+1]+')"':'disabled')+'>'+U.next+'</button></div>';
- $('view').innerHTML=hl(h);nav();scrollTo(0,0);history.replaceState(null,'','#k'+no);stat('view',no)}
+ $('view').innerHTML=hl(h);nav();scrollTo(0,0);hrs(null,'','#k'+no);stat('view',no)}
 function sig(){return '<div class="sig">'+U.signer+'<small>'+U.signDua+'</small></div>'}
 function prose(arr,arArr){return arr.map((p,i)=>'<p>'+p+'</p>'+(par&&LG!=='ar'?'<p class="arx">'+arArr[i]+'</p>':'')).join('')}
 function page(k){cur=null;curPage=k;setPal(TP);let h='';const b=L.book;
  if(k==='intro')h='<div class="hero"><div class="ht"><div class="k">'+U.introK+'</div><h2>'+U.intro+'</h2></div></div><div class="card"><div class="txt">'+prose(b.intro,AR.book.intro)+sig()+'</div></div>';
  if(k==='end')h='<div class="hero"><div class="ht"><div class="k">'+U.endK+'</div><h2>'+U.end+'</h2></div></div><div class="card"><div class="txt">'+prose(b.conclusion,AR.book.conclusion)+sig()+'</div></div>';
  if(k==='guide')h='<div class="hero"><div class="ht"><div class="k">'+U.guideK+'</div><h2>'+U.guide+'</h2><div class="s">'+U.guideS+'</div></div></div><div class="grid">'+b.guide.map(([a,d],i)=>'<div class="cc"><div class="n">'+num(i+1)+'. '+a+'</div><div class="d">'+d+'</div></div>').join('')+'</div><div class="card"><h3>'+U.structT+'</h3><table class="tbl"><tr><th>'+U.structA+'</th><th>'+U.structB+'</th></tr>'+U.struct.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table></div>';
- $('view').innerHTML=h;nav();scrollTo(0,0);history.replaceState(null,'','#'+k)}
+ $('view').innerHTML=h;nav();scrollTo(0,0);hrs(null,'','#'+k)}
 function home(){cur=null;curPage='home';setPal(TP);let h='<div class="hero"><div class="ht"><div class="k">'+U.homeK+'</div><h2>'+U.fullTitle+'</h2><div class="s">'+U.homeS+'</div><div class="s" style="margin-top:6px">'+U.author+'</div></div></div>';
  C.chapters.forEach((c,ci)=>{const ch=L.chapters[ci];const nos=nosOf(c);if(!nos.length)return;
   h+='<div class="hch"><div class="hh" style="background:linear-gradient(90deg,'+c.pal.dark+','+c.pal.mid+')"><span class="o">'+ch.ord+'</span><span class="n">'+ch.name+'</span><span class="d">'+ch.desc+'</span></div><div class="ls">'+
   nos.map(no=>{const s=L.sermons[no];return '<div class="li" onclick="show('+no+')"><b style="background:'+c.pal.mid+'">'+num(no)+'</b><span><span class="t">'+s.title+'</span><span class="u">: '+s.topic+'</span></span></div>'}).join('')+'</div></div>'});
- $('view').innerHTML=h;nav();scrollTo(0,0);history.replaceState(null,'',location.pathname)}
+ $('view').innerHTML=h;nav();scrollTo(0,0);hrs(null,'',location.pathname)}
 function rerender(){chrome();if(cur)show(cur);else if(curPage==='visitors'||curPage==='admin')admin(ATAB);else if(curPage&&curPage!=='home')page(curPage);else home()}
 function togglePar(){par=!par;rerender()}
 $('lang').onchange=e=>{LG=e.target.value;L=P.L[LG];U=L.ui;try{localStorage.setItem('zl',LG)}catch(_){}q='';$('q').value='';stat('lang',LG);rerender()};
@@ -1671,7 +1671,7 @@ function visitors(){cur=null;curPage='visitors';setPal(TP);const s=getS();const 
  h+='<div class="card"><h3>'+T('vCountries')+'</h3><table class="tbl"><tr><th>'+T('vCountry')+'</th><th>'+T('vVisits')+'</th></tr>'+Object.entries(s.countries).sort((a,b)=>b[1]-a[1]).map(([cc,n])=>'<tr><td><span style="font-size:1.4em">'+flag(cc)+'</span> '+(cc==='—'?'—':cname(cc))+'</td><td>'+num(n)+'</td></tr>').join('')+'</table></div>';
  h+='<div class="card"><h3>'+T('vTop')+'</h3><table class="tbl"><tr><th>#</th><th>'+U.sermonN+'</th><th>'+T('vViews')+'</th></tr>'+(top.length?top.map(([no,n])=>'<tr onclick="show('+no+')" style="cursor:pointer"><td>'+num(no)+'</td><td>'+(L.sermons[no]?L.sermons[no].title:AR.sermons[no].title)+'</td><td>'+num(n)+'</td></tr>').join(''):'<tr><td colspan="3">—</td></tr>')+'</table></div>';
  h+='<div class="card"><h3>'+T('vReport')+'</h3><div class="txt" style="font-size:18px"><p>'+T('vFirst')+': '+new Date(s.first).toLocaleString(LG)+'</p><p>'+T('vLast')+': '+new Date(s.last).toLocaleString(LG)+'</p><p>'+T('vLangs')+': '+(Object.keys(s.langs).map(l=>P.L[l]?P.L[l].ui.name+' ('+num(s.langs[l])+')':l).join('، ')||U.name)+'</p><p style="color:var(--muted)">'+T('vNote')+'</p></div></div>';
- $('view').innerHTML=h;nav();scrollTo(0,0);history.replaceState(null,'','#visitors')}
+ $('view').innerHTML=h;nav();scrollTo(0,0);hrs(null,'','#visitors')}
 // ===== حماية العرض =====
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if(e.key==='F12'||(e.ctrlKey&&(k==='u'||k==='s'))||(e.ctrlKey&&e.shiftKey&&['i','j','c','k'].includes(k))||(e.metaKey&&e.altKey&&['i','j','c','u'].includes(k))){e.preventDefault();e.stopPropagation();return false}if(e.ctrlKey&&k==='p'&&cur){e.preventDefault();doPrint()}},true);
@@ -1707,7 +1707,7 @@ let TOK='',ATAB='stats';try{TOK=sessionStorage.getItem('zt')||''}catch(_){}
 function adminGate(){if(TOK)return admin(ATAB);cur=null;curPage='admin';setPal(TP);
  $('view').innerHTML='<div class="hero"><div class="ht"><div class="k">🔒 مداد المنابر</div><h2>دخول المشرف</h2><div class="s">هذه الصفحة خاصّة بالمشرف العام والمبرمج</div></div></div>'+
  '<div class="card adm"><h3>كلمة المرور</h3><div class="af"><input id="apw" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" onkeydown="if(event.key===\'Enter\')doLogin()"><button class="abtn" onclick="doLogin()">دخول</button></div></div>';
- nav();scrollTo(0,0);history.replaceState(null,'','#admin');setTimeout(()=>{const e=$('apw');e&&e.focus()},50)}
+ nav();scrollTo(0,0);hrs(null,'','#admin');setTimeout(()=>{const e=$('apw');e&&e.focus()},50)}
 function doLogin(){const pw=$('apw').value;if(!pw)return;toast('جارٍ التحقق…');api({a:'login',pw:pw}).then(r=>{if(r.ok){TOK=r.t;try{sessionStorage.setItem('zt',TOK);localStorage.setItem('zadm','1')}catch(_){}toast('أهلًا بك',1200);admin('stats')}else toast('كلمة المرور غير صحيحة',2500)}).catch(()=>toast('تعذّر الاتصال بال‍خادم',3000))}
 function logout(){TOK='';try{sessionStorage.removeItem('zt')}catch(_){}home()}
 function admErr(r){if(r&&r.err==='auth'){TOK='';try{sessionStorage.removeItem('zt')}catch(_){}toast('انتهت الجلسة، سجّل الدخول من جديد',3000);adminGate();return true}toast('خطأ: '+(r&&r.err||'الاتصال'),3500);return false}
@@ -1715,7 +1715,7 @@ function admin(tab){if(!TOK)return adminGate();ATAB=tab||'stats';cur=null;curPag
  const tb=(k,t)=>'<button class="atab'+(ATAB===k?' on':'')+'" onclick="admin(\''+k+'\')">'+t+'</button>';
  let h='<div class="hero"><div class="ht"><div class="k">🔐 مداد المنابر</div><h2>لوحة المشرف</h2><div class="s">إحصاءات الزوار وإدارة الأبواب وال‍خطب</div></div></div>';
  h+='<div class="atabs">'+tb('stats','📊 الزوار')+tb('content','📚 الأبواب وال‍خطب')+tb('pw','🔑 كلمة المرور')+'<button class="atab" onclick="logout()">⎋ خروج</button></div><div id="apane"><div class="card"><p class="txt">جارٍ التحميل…</p></div></div>';
- $('view').innerHTML=h;nav();scrollTo(0,0);history.replaceState(null,'','#admin');
+ $('view').innerHTML=h;nav();scrollTo(0,0);hrs(null,'','#admin');
  if(ATAB==='stats')loadStats();else if(ATAB==='content')contentPane();else pwPane()}
 function bars(obj,lbl){const e=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]).slice(0,15);if(!e.length)return '<p class="txt">—</p>';const m=e[0][1];
  return '<div class="hb">'+e.map(([k,v])=>'<div class="hr"><span class="hk">'+(lbl?lbl(k):esc(k))+'</span><span class="hbar"><i style="width:'+Math.max(4,v/m*100)+'%"></i></span><b>'+num(v)+'</b></div>').join('')+'</div>'}
