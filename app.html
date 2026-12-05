@@ -276,6 +276,16 @@ body.mob .hero h2{font-size:31px!important;line-height:1.6!important}body.mob .h
 .pb i{width:30px;height:20px;flex:none;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.15)}.pb i svg{width:100%;height:100%;display:block}
 .pb span{font-size:14.5px;font-weight:700;line-height:1.25;white-space:nowrap}.pb small{display:block;font-size:11px;color:#9a7b25;font-weight:700}
 body.mob .pdfw{width:100%;margin:10px 0 0}body.mob .pdfg{grid-template-columns:repeat(2,1fr)}
+
+.lsel{position:relative;flex:none}
+.lsb{display:flex;align-items:center;gap:8px;font-family:inherit;font-size:16px;font-weight:700;background:#f2faf6;color:#0B6B4F;border:1.5px solid #cfe6da;border-radius:10px;padding:5px 12px;cursor:pointer;min-width:150px}
+.lsb b{margin-inline-start:auto;font-size:12px;color:#7a8a82}
+.lsel i{width:28px;height:19px;flex:none;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.15);display:inline-block}.lsel i svg{width:100%;height:100%;display:block}
+.lsm{display:none;position:absolute;top:calc(100% + 4px);inset-inline-start:0;z-index:80;background:#fff;border:1.5px solid #D4A62A;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.22);padding:6px;min-width:210px}
+.lsel.open .lsm{display:block}
+.lsm a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:17px;color:#1d2b25;white-space:nowrap}
+.lsm a:hover{background:#eef8f3}.lsm a.on{background:#0B6B4F;color:#fff;font-weight:700}
+body.mob .lsb{min-width:0;padding:4px 9px;font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media print{body:before,#fx,aside:before,.hero:before{display:none!important}}
 </style></head><body data-l="ar" dir="rtl"><div id="fx"><i></i><i></i><i></i></div>
@@ -356,7 +366,7 @@ body.mob .pdfw{width:100%;margin:10px 0 0}body.mob .pdfg{grid-template-columns:r
 </svg>
 </div><div class="mt" onclick="home()">مِدَادُ الْمَنَابِرِ<small id="mts"></small></div><button class="vw ins" id="b_in2" onclick="installApp()" style="display:none">📲</button><button class="vw" id="b_vw2" onclick="setView()"></button></div><div class="tools">
 <button class="vw" id="b_vw" onclick="setView()"></button><button class="vw ins" id="b_in" onclick="installApp()" style="display:none"></button>
-<select id="lang"></select>
+<select id="lang" style="display:none"></select><div class="lsel" id="lsel"></div>
 <button onclick="fs(1)" id="b_fu">A+</button><button onclick="fs(-1)" id="b_fd">A−</button>
 <button onclick="document.body.classList.toggle('night')" id="b_ni"></button>
 <button onclick="document.body.classList.toggle('nonotes')" id="b_no"></button>
@@ -388,7 +398,7 @@ function chrome(){document.documentElement.lang=LG;document.documentElement.dir=
  $('bt').textContent=U.bookTitle;$('bs').textContent=U.bookSub;$('ba').textContent=U.author;$('q').placeholder=U.search;
  $('b_fu').title=U.fontUp;$('b_fd').title=U.fontDown;$('b_ni').textContent=U.night;$('b_no').textContent=U.notes;$('b_pr').textContent=U.print;$('b_ti').textContent=U.timer;$('b_rs').textContent=U.reset;$('tb').textContent=tid?U.pause:U.start;
  $('b_par').style.display=LG==='ar'?'none':'';$('b_par').textContent=U.parallel;$('b_par').classList.toggle('on',par);$('lang').title=U.lang;$('ik').placeholder=T('khatib');$('im').placeholder=T('mosque');$('bw').textContent=T('wa');renderTm();try{vmode()}catch(_){}try{insUI()}catch(_){}
- $('lang').innerHTML=P.order.map(l=>'<option value="'+l+'"'+(l===LG?' selected':'')+'>'+P.L[l].ui.name+'</option>').join('');document.title=U.fullTitle}
+ $('lang').innerHTML=P.order.map(l=>'<option value="'+l+'"'+(l===LG?' selected':'')+'>'+P.L[l].ui.name+'</option>').join('');try{renderLsel()}catch(_){}document.title=U.fullTitle}
 const TEAM=[{n:'د. زبير الفضل أحمد عبد المجيد',r:'sup'},{n:'د. حمزة الهاشمي',r:'exe'},{n:'د. محمد الحيدري',r:'gen'}];
 const TR={sup:{ar:'المشرف العام والمبرمج',en:'General Supervisor & Developer',fr:'Superviseur général et développeur',pt:'Supervisor geral e programador',id:'Pengawas Umum & Pengembang',hi:'सामान्य पर्यवेक्षक एवं प्रोग्रामर',bn:'প্রধান তত্ত্বাবধায়ক ও প্রোগ্রামার',th:'ผู้กำกับดูแลทั่วไปและโปรแกรมเมอร์'},exe:{ar:'المدير التنفيذي',en:'Executive Director',fr:'Directeur exécutif',pt:'Diretor executivo',id:'Direktur Eksekutif',hi:'कार्यकारी निदेशक',bn:'নির্বাহী পরিচালক',th:'ผู้อำนวยการบริหาร'},gen:{ar:'المدير العام',en:'General Director',fr:'Directeur général',pt:'Diretor-geral',id:'Direktur Umum',hi:'महानिदेशक',bn:'মহাপরিচালক',th:'ผู้อำนวยการใหญ่'},team:{ar:'فريق العمل',en:'Our Team',fr:"L'équipe",pt:'A equipa',id:'Tim Kami',hi:'हमारी टीम',bn:'আমাদের দল',th:'ทีมงาน'}};
 function tr(k){return (TR[k]&&(TR[k][LG]||TR[k].en))||k}
@@ -422,6 +432,11 @@ function page(k){cur=null;curPage=k;setPal(TP);let h='';const b=L.book;
  $('view').innerHTML=h;nav();scrollTo(0,0);hrs(null,'','#'+k)}
 
 const FLAGS={"ar":"<svg viewBox=\"0 0 30 20\"><rect width=\"30\" height=\"20\" fill=\"#006C35\"/><text x=\"15\" y=\"10\" font-size=\"5.2\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Amiri,serif\">لا إله إلا الله</text><path d=\"M8 14.5h13l1.2-.8\" stroke=\"#fff\" stroke-width=\".9\" fill=\"none\"/></svg>","en":"<svg viewBox=\"0 0 60 30\"><clipPath id=\"fgT\"><path d=\"M30,15h30v15zv15h-30zh-30v-15zv-15h30z\"/></clipPath><rect width=\"60\" height=\"30\" fill=\"#012169\"/><path d=\"M0,0 60,30M60,0 0,30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M0,0 60,30M60,0 0,30\" clip-path=\"url(#fgT)\" stroke=\"#C8102E\" stroke-width=\"4\"/><path d=\"M30,0v30M0,15h60\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M30,0v30M0,15h60\" stroke=\"#C8102E\" stroke-width=\"6\"/></svg>","fr":"<svg viewBox=\"0 0 3 2\"><rect width=\"1\" height=\"2\" fill=\"#0055A4\"/><rect x=\"1\" width=\"1\" height=\"2\" fill=\"#fff\"/><rect x=\"2\" width=\"1\" height=\"2\" fill=\"#EF4135\"/></svg>","pt":"<svg viewBox=\"0 0 30 20\"><rect width=\"30\" height=\"20\" fill=\"#DA291C\"/><rect width=\"12\" height=\"20\" fill=\"#046A38\"/><circle cx=\"12\" cy=\"10\" r=\"4.2\" fill=\"#FFE900\"/><circle cx=\"12\" cy=\"10\" r=\"2.6\" fill=\"#fff\" stroke=\"#DA291C\" stroke-width=\"1\"/></svg>","id":"<svg viewBox=\"0 0 3 2\"><rect width=\"3\" height=\"1\" fill=\"#CE1126\"/><rect y=\"1\" width=\"3\" height=\"1\" fill=\"#fff\"/></svg>","hi":"<svg viewBox=\"0 0 30 20\"><rect width=\"30\" height=\"20\" fill=\"#fff\"/><rect width=\"30\" height=\"6.67\" fill=\"#FF9933\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#138808\"/><circle cx=\"15\" cy=\"10\" r=\"2.6\" fill=\"none\" stroke=\"#000080\" stroke-width=\".6\"/><circle cx=\"15\" cy=\"10\" r=\".6\" fill=\"#000080\"/></svg>","bn":"<svg viewBox=\"0 0 30 18\"><rect width=\"30\" height=\"18\" fill=\"#006A4E\"/><circle cx=\"13.5\" cy=\"9\" r=\"6\" fill=\"#F42A41\"/></svg>","th":"<svg viewBox=\"0 0 30 20\"><rect width=\"30\" height=\"20\" fill=\"#A51931\"/><rect y=\"3.33\" width=\"30\" height=\"13.34\" fill=\"#F4F5F8\"/><rect y=\"6.67\" width=\"30\" height=\"6.66\" fill=\"#2D2A4A\"/></svg>"};
+function renderLsel(){const e=$('lsel');if(!e)return;const F=c=>'<i>'+(FLAGS[c]||'')+'</i>';
+ e.innerHTML='<button type="button" class="lsb" onclick="lsT(event,this)" title="'+U.lang+'">'+F(LG)+'<span>'+P.L[LG].ui.name+'</span><b>▾</b></button><div class="lsm">'+P.order.map(l=>'<a class="'+(l===LG?'on':'')+'" data-l="'+l+'" onclick="pickLang(this.dataset.l)">'+F(l)+'<span>'+P.L[l].ui.name+'</span></a>').join('')+'</div>'}
+function lsT(ev,b){ev.stopPropagation();b.parentNode.classList.toggle('open')}
+function pickLang(l){const s=$('lang');$('lsel').classList.remove('open');if(l===LG)return;s.value=l;s.dispatchEvent(new Event('change'))}
+document.addEventListener('click',()=>{const e=$('lsel');if(e)e.classList.remove('open')});
 const PDFL=[['ar','العربية'],['en','English'],['fr','Français'],['pt','Português'],['id','Indonesia'],['hi','हिन्दी'],['bn','বাংলা'],['th','ไทย']];
 const PDFT={ar:'📕 الكتاب PDF بلغتك',en:'📕 The book in PDF',fr:'📕 Le livre en PDF',pt:'📕 O livro em PDF',id:'📕 Buku dalam PDF',hi:'📕 किताब PDF में',bn:'📕 বই PDF আকারে',th:'📕 หนังสือ PDF'};
 function pdfBtns(){const B='https://benmakkh-crypto.github.io/midad-almanabir/files/pdf/';return '<div class="pdfw"><div class="pdft">'+(PDFT[LG]||PDFT.ar)+'</div><div class="pdfg">'+PDFL.map(([c,n])=>'<a class="pb'+(c===LG?' on':'')+'" href="'+B+'midad-'+c+'.pdf" target="_blank" rel="noopener" title="'+n+' — PDF"><i>'+FLAGS[c]+'</i><span>'+n+'<small>PDF ⬇</small></span></a>').join('')+'</div></div>'}
@@ -1958,4 +1973,5 @@ function installApp(){if(DIP){DIP.prompt();DIP.userChoice.finally(()=>{DIP=null;
  const m=document.createElement('div');m.id='insM';m.onclick=e=>{if(e.target===m)m.remove()};m.innerHTML='<div class="bx">'+(document.querySelector('.logo')?document.querySelector('.logo').innerHTML:'')+'<h3>ثبّت تطبيق مداد المنابر</h3><ol>'+st.map(x=>'<li>'+x+'</li>').join('')+'</ol><button onclick="insM.remove()">حسنًا</button></div>';document.body.appendChild(m)}
 if(ONW&&'serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 insUI();
+try{renderLsel()}catch(_){}
 </script></body></html>
